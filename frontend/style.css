@@ -1,7 +1,7 @@
 .header {
     background-color: #C8102E;
     Color: #FFFFFF;
-    padding: 12px 25px
+    padding: 12px 25px;
 
     display: flex;
     justify-content: space-between;
@@ -468,4 +468,14 @@ footer p {
     border-bottom: 2px solid white;
     padding-bottom: 5px;
     font-weight: bold;
+}
+
+.sources a {
+    color: #C8102E;
+    text-decoration: none;
+}
+
+.sources a:hover {
+    color: #A00D25;
+    text-decoration: underline;
 }

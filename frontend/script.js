@@ -8,7 +8,6 @@ faqQuestions.forEach(function(question) {
     });
 
 });
-/*highlight*/
 
 const currentPage = window.location.pathname.split("/").pop();
 const navLinks = document.querySelectorAll(".header nav a");
@@ -29,8 +28,11 @@ navLinks.forEach(function(link) {
 const bookingForm = document.getElementById("bookingForm");
 
 if (bookingForm) {
-    bookingForm.addEventListener("submit", function(event) {
+    bookingForm.addEventListener("submit", async function(event) {
         event.preventDefault();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const room = document.getElementById("room").value;
 
         const email = document.getElementById("email").value.trim();
         const date = document.getElementById("date").value;
@@ -58,8 +60,31 @@ if (bookingForm) {
             message.textContent = "Reservations must be between 1 minute and 3 hours.";
         }
         else {
-            message.textContent = "Your reservation has been submitted";
-            bookingForm.reset();
+            try {
+                const response = await fetch("/api/bookings", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        room,
+                        date,
+                        startTime: start,
+                        endTime: end
+                    })
+                });
+                const result = await response.json();
+                message.textContent = result.message;
+                if (response.ok) {
+                    bookingForm.reset();
+                }
+            }
+            catch (error) {
+                console.log(error);
+                message.textContent = "Unable to submit your reservation. Please try again later.";
+            }
         }
     });
 }
